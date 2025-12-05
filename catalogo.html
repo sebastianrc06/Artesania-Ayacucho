@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.js"></script>
+    <title>Artesanías Ayacucho - Catálogo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">Artesanías Ayacucho</a>
+        <nav class="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html" class="active">Catálogo</a>
+            <a href="sobre-nosotros.html">Sobre Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="header-cart-wrapper">
+            <a href="#" class="cart-icon" id="openCartBtn" aria-label="Carrito de compras">
+                🛒
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="catalog-header">
+        <div class="container">
+            <h2>Catálogo de Productos</h2>
+            <p>Descubre nuestra colección completa de artesanías tradicionales de Ayacucho</p>
+
+            <div class="product-filters">
+                <button class="filter-btn active" data-filter="todos">Todos</button>
+                <button class="filter-btn" data-filter="ceramica">Cerámica</button>
+                <button class="filter-btn" data-filter="textiles">Textiles</button>
+                <button class="filter-btn" data-filter="retablos">Retablos</button>
+                <button class="filter-btn" data-filter="madera">Madera</button>
+                <button class="filter-btn" data-filter="joyeria">Joyería</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog-products">
+        <div class="container product-grid">
+            <div class="product-card" data-category="ceramica" data-id="1">
+                <img src="img/ceramica.jpg" alt="Cerámica Andina Tradicional">
+                <p class="category">CERÁMICA</p>
+                <h3>Cerámica Andina Tradicional</h3>
+                <p class="description">Vasija de cerámica hecha a mano con diseños geométricos tradicionales de Ayacucho.</p>
+                <p class="price">S/ 89.90</p>
+                <button class="btn btn-add-cart">🛒 Agregar al Carrito</button>
+            </div>
+
+            <div class="product-card" data-category="textiles" data-id="2">
+                <img src="img/Tapiz.jpg" alt="Tapiz Textil Andino">
+                <p class="category">TEXTILES</p>
+                <h3>Tapiz Textil Andino</h3>
+                <p class="description">Hermoso tapiz tejido a mano con patrones vibrantes de la cultura andina.</p>
+                <p class="price">S/ 149.90</p>
+                <button class="btn btn-add-cart">🛒 Agregar al Carrito</button>
+            </div>
+
+            <div class="product-card" data-category="retablos" data-id="3">
+                <img src="img/Retablo.jpg" alt="Retablo Ayacuchano">
+                <p class="category">RETABLOS</p>
+                <h3>Retablo Ayacuchano</h3>
+                <p class="description">Retablo artesanal con figuras miniatura que representan escenas tradicionales.</p>
+                <p class="price">S/ 199.90</p>
+                <button class="btn btn-add-cart">🛒 Agregar al Carrito</button>
+            </div>
+
+            <div class="product-card" data-category="textiles" data-id="4">
+                <img src="img/Bufanda.jpg" alt="Bufanda de Alpaca">
+                <p class="category">TEXTILES</p>
+                <h3>Bufanda de Alpaca</h3>
+                <p class="description">Suave bufanda tejida en lana de alpaca con diseños tradicionales.</p>
+                <p class="price">S/ 119.90</p>
+                <button class="btn btn-add-cart">🛒 Agregar al Carrito</button>
+            </div>
+
+            <div class="product-card" data-category="madera" data-id="5">
+                <img src="img/Talla.jpg" alt="Talla en Madera">
+                <p class="category">MADERA</p>
+                <h3>Talla en Madera</h3>
+                <p class="description">Pieza decorativa tallada en madera con motivos andinos.</p>
+                <p class="price">S/ 159.90</p>
+                <button class="btn btn-add-cart">🛒 Agregar al Carrito</button>
+            </div>
+
+            <div class="product-card" data-category="joyeria" data-id="6">
+                <img src="img/Joyeria.jpg" alt="Joyería de Plata">
+                <p class="category">JOYERÍA</p>
+                <h3>Joyería de Plata</h3>
+                <p class="description">Conjunto de collar y aretes en plata con diseños inspirados en la cultura andina.</p>
+                <p class="price">S/ 179.90</p>
+                <button class="btn btn-add-cart">🛒 Agregar al Carrito</button>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-section about">
+            <h3>Artesanías Ayacucho</h3>
+            <p>Conectando la tradición artesanal de Ayacucho con el mundo.</p>
+        </div>
+        <div class="footer-section links">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li class="active"><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-section info">
+            <h4>Información</h4>
+            <ul>
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Envíos</a></li>
+                <li><a href="#">Preguntas Frecuentes</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact">
+            <h4>Contacto</h4>
+            <ul>
+                <li>📞 +51 999 888 777</li>
+                <li>📧 info@artesaniasayacucho.pe</li>
+                <li><a href="https://www.facebook.com/profile.php?id=61584285735964">Facebook</a>  <a href="https://www.tiktok.com/@artesanias.ayacucho?_r=1&_t=ZS-91mXV90d5L2">TikTok</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 Artesanías Ayacucho. Todos los derechos reservados.</p>
+        <p>Proyecto académico - Romero Carhuapoma, Jesus Sebastián | Rocha Chang, Gabriel Omar</p>
+    </div>
+</footer>
+<div class="cart-modal-overlay" id="cartModalOverlay">
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>🛒 Carrito de Compras</h3>
+            <span class="close-btn" id="closeCartBtn">&times;</span>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer">
+            <p id="emptyCartMessage">Tu carrito está vacío.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: <span id="cartTotal">S/ 0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="emptyCartBtn">Vaciar Carrito</button>
+                <button class="btn btn-orange" id="checkoutBtn">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-notification" id="toastNotification">
+    <span id="toastMessage"></span>
+</div>
+<script>
+    var myLandbot = new Landbot.Livechat({
+        configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3226091-OFZOCLXG4PLZP7M9/index.json',
+    });
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.js"></script>
+    <title>Artesanías Ayacucho - Contáctanos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">Artesanías Ayacucho</a>
+        <nav class="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="sobre-nosotros.html">Sobre Nosotros</a>
+            <a href="contacto.html" class="active">Contacto</a>
+        </nav>
+        <div class="header-cart-wrapper">
+            <a href="#" class="cart-icon" id="openCartBtn" aria-label="Carrito de compras">
+                🛒
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="contact-section">
+        <div class="container text-center">
+            <h2>Contáctanos</h2>
+            <p class="contact-intro">¿Tienes alguna pregunta o consulta? Estamos aquí para ayudarte</p>
+
+            <div class="contact-grid">
+                <div class="contact-info-panel">
+                    <h3>Información de Contacto</h3>
+                    <p class="info-description">Comunícate con nosotros a través de cualquiera de estos medios. Nos encantaría saber de ti.</p>
+
+                    <div class="info-card">
+                        <span class="icon">📧</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@artesaniasayacucho.pe</p>
+                            <p>ventas@artesaniasayacucho.pe</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="icon">📞</span>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+51 999 888 777</p>
+                            <p>+51 988 777 666</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <span class="icon">📍</span>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Ayacucho, Perú</p>
+                            <p>Horario: Lunes a Sábado, 9:00 AM – 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel">
+                    <h3>Envíanos un Mensaje</h3>
+
+                    <form action="https://formsubmit.co/fastdeliveryp2@gmail.com" method="POST">
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo</label>
+                            <input type="text" id="nombre" name="Nombre" placeholder="Tu nombre" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="asunto">Asunto</label>
+                            <input type="text" id="asunto" name="Asunto" placeholder="¿En qué podemos ayudarte?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" name="Mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+
+                        <input type="hidden" name="_next" value="contacto.html">
+                        <input type="hidden" name="_subject" value="Nueva Consulta de Artesanías Ayacucho">
+
+                        <button type="submit" class="btn btn-orange">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-section about">
+            <h3>Artesanías Ayacucho</h3>
+            <p>Conectando la tradición artesanal de Ayacucho con el mundo.</p>
+        </div>
+        <div class="footer-section links">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li class="active"><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-section info">
+            <h4>Información</h4>
+            <ul>
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Envíos</a></li>
+                <li><a href="#">Preguntas Frecuentes</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact">
+            <h4>Contacto</h4>
+            <ul>
+                <li>📞 +51 999 888 777</li>
+                <li>📧 info@artesaniasayacucho.pe</li>
+                <li><a href="https://www.facebook.com/profile.php?id=61584285735964">Facebook</a>  <a href="https://www.tiktok.com/@artesanias.ayacucho?_r=1&_t=ZS-91mXV90d5L2">TikTok</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 Artesanías Ayacucho. Todos los derechos reservados.</p>
+        <p>Proyecto académico - Romero Carhuapoma, Jesus Sebastián | Rocha Chang, Gabriel Omar</p>
+    </div>
+</footer>
+
+<div class="cart-modal-overlay" id="cartModalOverlay">
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>🛒 Carrito de Compras</h3>
+            <span class="close-btn" id="closeCartBtn">&times;</span>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer">
+            <p id="emptyCartMessage">Tu carrito está vacío.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: <span id="cartTotal">S/ 0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="emptyCartBtn">Vaciar Carrito</button>
+                <button class="btn btn-orange" id="checkoutBtn">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-notification" id="toastNotification">
+    <span id="toastMessage"></span>
+</div>
+<script>
+    var myLandbot = new Landbot.Livechat({
+        configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3226091-OFZOCLXG4PLZP7M9/index.json',
+    });
+</script>
+<script src="script.js"></script>
+</body>
+</html>

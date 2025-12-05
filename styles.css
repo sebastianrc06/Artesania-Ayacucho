@@ -1,0 +1,931 @@
+/* --- Variables y Reset Básico --- */
+:root {
+    --color-primary: #e65100; /* Naranja quemado/terracota */
+    --color-secondary: #ff7043; /* Naranja más brillante para hover */
+    --color-text: #333;
+    --color-light-text: #666;
+    --color-background: #fdfaf7; /* Fondo muy claro */
+    --color-white: #fff;
+    --font-heading: 'Georgia', serif;
+    --font-body: 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- Componentes --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s, color 0.3s;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.btn-orange {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-orange:hover {
+    background-color: var(--color-secondary);
+}
+
+.btn-white {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-white:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* --- Header --- */
+.main-header {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    padding: 10px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: var(--color-text);
+    margin-left: 20px;
+    padding: 5px 0;
+    position: relative;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--color-primary);
+}
+
+/* Estilos del ícono del carrito */
+.cart-icon {
+    font-size: 1.2em;
+    text-decoration: none;
+    color: var(--color-text); /* Color inicial: Negro/Gris */
+    transition: color 0.3s;
+    display: flex;
+}
+.header-cart-wrapper:hover .cart-icon {
+    color: var(--color-white);
+}
+
+/* Efecto hover: Cambia a naranja al pasar el cursor */
+.cart-icon:hover {
+    color: var(--color-primary);
+}
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff3333;
+    color: var(--color-white);
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7em;
+    font-weight: bold;
+    display: none;
+    line-height: 1;
+    z-index: 50;
+}
+/* Modal Overlay */
+.cart-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none; /* Inicialmente oculto */
+}
+
+/* Modal Principal (Panel Lateral) */
+.cart-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 90%;
+    max-width: 400px;
+    height: 100%;
+    background: var(--color-white);
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%); /* Oculto fuera de pantalla */
+    transition: transform 0.4s ease-out;
+}
+
+.cart-modal.open {
+    transform: translateX(0); /* Muestra el modal */
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.close-btn {
+    cursor: pointer;
+    font-size: 1.5em;
+    color: var(--color-light-text);
+}
+
+.cart-items-container {
+    padding: 15px;
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.cart-footer {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    background-color: #f9f9f9;
+}
+
+.cart-total {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.cart-total span {
+    color: var(--color-primary);
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cart-actions .btn-secondary {
+    background-color: #ccc;
+    color: var(--color-text);
+    border: none;
+}
+
+/* Estilo de Producto Individual en el Carrito */
+.cart-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px dashed #eee;
+    align-items: center;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h4 {
+    margin: 0 0 5px 0;
+    font-size: 1em;
+}
+
+.cart-item-price {
+    font-weight: bold;
+    color: var(--color-primary);
+    font-size: 0.9em;
+}
+
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.quantity-btn {
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff3333;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+/* --- Estilos del Toast de Notificación --- */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-white);
+    color: var(--color-text);
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
+    display: none; /* Oculto por defecto */
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.toast-notification.show {
+    display: block;
+    opacity: 1;
+}
+
+.toast-notification span {
+    margin-left: 5px;
+}
+/* --- Footer --- */
+.main-footer {
+    background-color: #f0f0f0;
+    color: var(--color-light-text);
+    padding-top: 40px;
+    border-top: 1px solid #ddd;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-section h3, .footer-section h4 {
+    color: var(--color-text);
+    margin-bottom: 15px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    text-decoration: none;
+    color: var(--color-light-text);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.footer-section a:hover {
+    color: var(--color-primary);
+}
+
+.copyright {
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid #eee;
+    font-size: 0.85em;
+}
+
+/* --- Estilos de Productos (Común para Inicio y Catálogo) --- */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los elementos pasen a la siguiente línea */
+    gap: 30px;
+    margin: 30px auto;
+}
+
+.product-grid .product-card {
+    /* Calcula el ancho para 3 columnas menos el espacio entre ellas */
+    flex-basis: calc(33.33% - 20px);
+    /* Si quieres 4 columnas, usa: calc(25% - 22.5px) */
+
+    /* Asegúrate de que los otros estilos de la tarjeta sigan aquí... */
+    background-color: var(--color-white);
+    /* ...etc. */
+}
+.product-card {
+    /* Mantenemos el estilo de las tarjetas, asegurando que ocupen su columna */
+    background-color: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+    text-align: center;
+    padding-bottom: 20px;
+
+    /* Esto es crucial si algún estilo anterior forzó el ancho al 100%
+       directamente en la tarjeta sin respetar el grid: */
+    width: auto;
+    min-width: 0;
+}
+.product-card.hidden {
+    display: none !important;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.product-card .category {
+    font-size: 0.8em;
+    color: var(--color-light-text);
+    margin-bottom: 5px;
+}
+
+.product-card h3 {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    font-size: 1.4em;
+    color: var(--color-primary);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.btn-add-cart {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 8px 15px;
+    width: 90%;
+}
+
+.btn-add-cart:hover {
+    background-color: var(--color-secondary);
+}
+
+
+/* --------------------------------- */
+/* --- Estilos Específicos de HOME --- */
+/* --------------------------------- */
+.hero-banner {
+    background: url('img/Portada.jpg') center/cover no-repeat;
+    background-color: rgba(0, 0, 0, 0.4); /* Capa oscura para mejor texto */
+    color: var(--color-white);
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-banner > * {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-banner h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.hero-banner p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.hero-actions .btn {
+    margin: 0 10px;
+}
+
+.benefits {
+    padding: 40px 0;
+    background-color: var(--color-white);
+    border-bottom: 1px solid #eee;
+}
+
+.benefits-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    text-align: center;
+}
+
+.benefit-item {
+    flex-basis: 30%;
+}
+
+.benefit-icon {
+    font-size: 2em;
+    color: var(--color-primary);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.featured-products {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.featured-products h2 {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+.btn-all-products {
+    background: none;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    margin-top: 20px;
+}
+
+.btn-all-products:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* --------------------------------- */
+/* --- Estilos Específicos de CATÁLOGO --- */
+/* --------------------------------- */
+.catalog-header {
+    padding: 40px 0 20px;
+    text-align: center;
+}
+
+.product-filters {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.product-filters .filter-btn {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid #ccc; /* Puedes usar un borde sutil si quieres */
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    font-size: 0.9em;
+}
+.product-filters .filter-btn:hover {
+    background-color: var(--color-primary); /* Fondo naranja al pasar el cursor */
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+/* Estilo para el botón de filtro SELECCIONADO/ACTIVO */
+.product-filters .filter-btn.active {
+    background-color: var(--color-primary); /* Fondo naranja cuando está activo */
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+/* Regla para ocultar productos (necesaria para el JS) */
+.product-card.hidden {
+    display: none;
+}
+
+.filter-btn {
+    background-color: var(--color-white);
+    color: var(--color-light-text);
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.catalog-products {
+    padding-bottom: 60px;
+}
+
+/* Esconder productos no seleccionados por JS */
+.product-card.hidden {
+    display: none;
+}
+
+/* --- Media Queries para Responsive --- */
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+    .main-nav {
+        order: 3;
+        width: 100%;
+        text-align: center;
+        margin-top: 10px;
+    }
+    .main-nav a {
+        margin: 0 10px;
+        font-size: 0.9em;
+    }
+    .hero-banner {
+        padding: 60px 20px;
+    }
+    .hero-banner h1 {
+        font-size: 2.2em;
+    }
+    .benefits-grid {
+        flex-direction: column;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* ------------------------------------------- */
+.about-us-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.about-intro {
+    max-width: 800px;
+    margin: 20px auto 40px;
+    font-size: 1.1em;
+    color: var(--color-light-text);
+}
+
+.mission-vision-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.mission-card, .vision-card {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    flex: 1;
+    max-width: 500px;
+    text-align: left;
+}
+
+.mission-card h3, .vision-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+/* ---------------------------------------- */
+/* --- Estilos Específicos de CONTACTO --- */
+/* ---------------------------------------- */
+.contact-section {
+    padding: 60px 0;
+}
+
+.contact-intro {
+    margin: 10px auto 40px;
+    color: var(--color-light-text);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 50px;
+    text-align: left;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Panel de Información */
+.contact-info-panel {
+    padding: 20px;
+}
+
+.contact-info-panel h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.info-description {
+    color: var(--color-light-text);
+    margin-bottom: 30px;
+}
+
+.info-card {
+    background-color: var(--color-white);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.info-card .icon {
+    font-size: 1.8em;
+    color: var(--color-primary);
+    margin-right: 15px;
+    width: 30px;
+    text-align: center;
+}
+
+.info-card h4 {
+    margin: 0 0 5px 0;
+    font-size: 1em;
+}
+
+.info-card p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--color-light-text);
+}
+
+/* Panel de Formulario */
+.contact-form-panel {
+    background-color: var(--color-white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form-panel h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: none; /* Ocultamos la etiqueta para seguir el diseño de la imagen */
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1em;
+    background-color: var(--color-background); /* Fondo ligeramente beige */
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form-panel .btn-orange {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+}
+
+
+/* --- Media Queries para Responsive --- */
+@media (max-width: 900px) {
+    .mission-vision-grid {
+        flex-direction: column;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .contact-info-panel, .contact-form-panel {
+        padding: 0;
+    }
+}
+/* 1. Contenedor principal del botón (para el fondo y el hover) */
+.header-cart-wrapper {
+    /* Define el área del botón visible */
+    width: 45px;
+    height: 45px;
+
+    /* Fondo beige/crema claro con borde redondeado (imagen 482ff5.png) */
+    background-color: #f7f3ed;
+    border-radius: 8px;
+    border: 1px solid #e0d8cc; /* Borde sutil para el efecto de sombra suave */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+}
+
+/* 2. Efecto Hover: Cambia el fondo a naranja (imagen 482fd5.png) */
+.header-cart-wrapper:hover {
+    background-color: var(--color-primary); /* Naranja principal */
+    border-color: var(--color-primary); /* Elimina el borde beige */
+}
+
+/* --- Estilos Específicos de CHECKOUT --- */
+
+.checkout-main {
+    padding: 40px 0;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Más espacio para los formularios */
+    gap: 40px;
+}
+
+.checkout-card {
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--color-white);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.checkout-card h3 {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: var(--color-background);
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+}
+
+/* Resumen del Pedido */
+.order-summary {
+    background-color: #f7f7f7;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.order-summary h3 {
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.product-info-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.product-info-summary img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.summary-totals p {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    color: var(--color-light-text);
+    font-size: 0.95em;
+}
+
+.summary-total-final {
+    border-top: 1px solid #ccc;
+    margin-top: 15px;
+    padding-top: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-total-final span {
+    color: var(--color-primary);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+    .order-summary {
+        order: -1; /* Poner el resumen arriba en móviles */
+    }
+}

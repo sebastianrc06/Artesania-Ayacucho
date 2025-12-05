@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artesanías Ayacucho - Sobre Nosotros</title>
+    <script src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">Artesanías Ayacucho</a>
+        <nav class="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="sobre-nosotros.html" class="active">Sobre Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <div class="header-cart-wrapper">
+            <a href="#" class="cart-icon" id="openCartBtn" aria-label="Carrito de compras">
+                🛒
+                <span class="cart-badge" id="cartCount">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="about-us-section">
+        <div class="container text-center">
+            <h2>Sobre Nosotros</h2>
+            <p class="about-intro">Somos un emprendimiento dedicado a la venta online de artesanías tradicionales de Ayacucho, conectando a maestros artesanos con clientes que valoran el trabajo hecho a mano y la cultura peruana.</p>
+
+            <div class="mission-vision-grid">
+                <div class="card mission-card">
+                    <h3>Nuestra Misión</h3>
+                    <p>Preservar y promover el arte tradicional de Ayacucho mediante una plataforma de comercio electrónico que facilite el acceso a artesanías auténticas, garantizando un comercio justo para los artesanos y una experiencia de compra excepcional para nuestros clientes.</p>
+                </div>
+
+                <div class="card vision-card">
+                    <h3>Nuestra Visión</h3>
+                    <p>Ser la plataforma líder en la comercialización de artesanías ayacuchanas a nivel nacional e internacional, reconocida por la calidad de nuestros productos, el apoyo a los artesanos locales y la excelencia en el servicio al cliente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-section about">
+            <h3>Artesanías Ayacucho</h3>
+            <p>Conectando la tradición artesanal de Ayacucho con el mundo.</p>
+        </div>
+        <div class="footer-section links">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li class="active"><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-section info">
+            <h4>Información</h4>
+            <ul>
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Envíos</a></li>
+                <li><a href="#">Preguntas Frecuentes</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact">
+            <h4>Contacto</h4>
+            <ul>
+                <li>📞 +51 999 888 777</li>
+                <li>📧 info@artesaniasayacucho.pe</li>
+                <li><a href="https://www.facebook.com/profile.php?id=61584285735964">Facebook</a>  <a href="https://www.tiktok.com/@artesanias.ayacucho?_r=1&_t=ZS-91mXV90d5L2">TikTok</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 Artesanías Ayacucho. Todos los derechos reservados.</p>
+        <p>Proyecto académico - Romero Carhuapoma, Jesus Sebastián | Rocha Chang, Gabriel Omar</p>
+    </div>
+</footer>
+
+<div class="cart-modal-overlay" id="cartModalOverlay">
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>🛒 Carrito de Compras</h3>
+            <span class="close-btn" id="closeCartBtn">&times;</span>
+        </div>
+
+        <div class="cart-items-container" id="cartItemsContainer">
+            <p id="emptyCartMessage">Tu carrito está vacío.</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: <span id="cartTotal">S/ 0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary" id="emptyCartBtn">Vaciar Carrito</button>
+                <button class="btn btn-orange" id="checkoutBtn">Proceder al Pago</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-notification" id="toastNotification">
+    <span id="toastMessage"></span>
+</div>
+
+<script>
+    var myLandbot = new Landbot.Livechat({
+        configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3226091-OFZOCLXG4PLZP7M9/index.json',
+    });
+</script>
+<script src="script.js"></script>
+</body>
+</html>

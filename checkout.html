@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artesanías Ayacucho - Finalizar Compra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="main-header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">Artesanías Ayacucho</a>
+        <nav class="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="sobre-nosotros.html">Sobre Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </div>
+</header>
+
+<main class="checkout-main">
+    <div class="container">
+        <h2 class="text-center">Finalizar Compra</h2>
+
+        <div class="checkout-grid">
+
+            <div class="order-summary card">
+                <h3>Resumen del Pedido</h3>
+
+                <div class="summary-items-list" id="summaryItemsContainer">
+                </div>
+
+                <div class="summary-totals">
+                    <p>Subtotal: <span id="checkoutSubtotal">S/ 0.00</span></p>
+                    <p>Envío: <span id="checkoutShipping">S/ 0.00</span></p>
+                </div>
+
+                <div class="summary-total-final">
+                    <p>Total: <span id="checkoutTotalFinal">S/ 0.00</span></p>
+                </div>
+            </div>
+
+            <div class="checkout-forms">
+
+                <div class="card checkout-card">
+                    <h3>Información Personal</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="full-name">Nombre Completo *</label>
+                            <input type="text" id="full-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+
+                <div class="card checkout-card">
+                    <h3>Dirección de Envío</h3>
+                    <div class="form-group">
+                        <label for="address">Dirección *</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Ciudad *</label>
+                        <input type="text" id="city" required>
+                    </div>
+                </div>
+
+                <div class="card checkout-card">
+                    <h3>Información de Pago</h3>
+                    <div class="form-group">
+                        <label for="card-name">Nombre en la Tarjeta *</label>
+                        <input type="text" id="card-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Número de Tarjeta *</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry">Fecha de Vencimiento *</label>
+                            <input type="text" id="expiry" placeholder="MM/AA" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV *</label>
+                            <input type="text" id="cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-orange btn-full" id="realizarPagoBtn">Realizar Pago</button>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-section about">
+            <h3>Artesanías Ayacucho</h3>
+            <p>Conectando la tradición artesanal de Ayacucho con el mundo.</p>
+        </div>
+        <div class="footer-section links">
+            <h4>Enlaces</h4>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html">Catálogo</a></li>
+                <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </div>
+        <div class="footer-section info">
+            <h4>Información</h4>
+            <ul>
+                <li><a href="#">Política de Privacidad</a></li>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Política de Envíos</a></li>
+                <li><a href="#">Preguntas Frecuentes</a></li>
+            </ul>
+        </div>
+        <div class="footer-section contact">
+            <h4>Contacto</h4>
+            <ul>
+                <li>📞 +51 999 888 777</li>
+                <li>📧 info@artesaniasayacucho.pe</li>
+                <li><a href="https://www.facebook.com/profile.php?id=61584285735964">Facebook</a>  <a href="https://www.tiktok.com/@artesanias.ayacucho?_r=1&_t=ZS-91mXV90d5L2">TikTok</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 Artesanías Ayacucho. Todos los derechos reservados.</p>
+        <p>Proyecto académico - Romero Carhuapoma, Jesus Sebastián | Rocha Chang, Gabriel Omar</p>
+    </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
